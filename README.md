@@ -13,3 +13,7 @@
 ## Запуск
 
 Открыть index.html в браузере.
+
+## Демо
+
+[Открыть проект на GitHub Pages](https://likom345.github.io/FullstackProject1/)
