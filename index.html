@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4f0">
+  <title>Планировщик заметок</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <main class="planner">
+    <header class="planner__header">
+      <div class="planner__heading">
+        <h1>Планировщик</h1>
+      </div>
+      <div class="add-control">
+        <button class="add-button" id="addButton" type="button" aria-label="Добавить заметку" aria-expanded="false" aria-controls="addMenu">+</button>
+        <div class="add-menu" id="addMenu" hidden>
+          <button type="button" data-date-mode="dated">С датой</button>
+          <button type="button" data-date-mode="undated">Без даты</button>
+        </div>
+      </div>
+    </header>
+    <section class="notes-section" aria-label="Мои заметки">
+      <div class="notes-section__top">
+        <h2>Мои заметки</h2>
+        <span class="notes-count" id="notesCount">0 заметок</span>
+      </div>
+      <p class="empty-state" id="emptyState">Пока заметок нет</p>
+      <div class="notes-grid" id="notesContainer"></div>
+    </section>
+    <p class="save-status" id="saveStatus" role="status" aria-live="polite">Заметки сохраняются в этом браузере.</p>
+  </main>
+  <div class="dialog-backdrop" id="editorBackdrop" hidden>
+    <section class="editor" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+      <div class="editor__heading">
+        <div>
+          <h2 id="editorTitle">Новая заметка</h2>
+        </div>
+        <button class="icon-button" id="closeEditorButton" type="button" aria-label="Закрыть">×</button>
+      </div>
+      <form id="noteForm">
+        <label class="field">
+          <span>Заголовок</span>
+          <input id="noteTitle" name="title" type="text" maxlength="80" placeholder="Название" required>
+        </label>
+        <label class="field" id="dateField" hidden>
+          <span>Дата</span>
+          <input id="noteDate" name="date" type="date">
+        </label>
+        <label class="field">
+          <span>Текст заметки</span>
+          <textarea id="noteDescription" name="description" rows="7" maxlength="2000" placeholder="Описание"></textarea>
+        </label>
+        <div class="editor__actions">
+          <button class="button button--quiet" id="cancelEditorButton" type="button">Отмена</button>
+          <button class="button button--dark" type="submit">Сохранить</button>
+        </div>
+      </form>
+    </section>
+  </div>
+</body>
+</html>

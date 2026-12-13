@@ -1,0 +1,292 @@
+body {
+  margin: 0; /* Отступы */
+  background: #f5f4f0;
+  font-family: Arial, serif;
+}
+
+button, input, textarea {
+  font: inherit;
+}
+
+/*Главная страница*/
+.planner {
+  width: 90%; /* Ширина контейнера */
+  max-width: 1100px;
+  margin: 30px auto; /* Внешние отступы */
+}
+
+.planner__header {
+  position: relative;
+  min-height: 120px;
+  padding-top: 20px;
+  border-bottom: 1px solid #ccc9c0;
+  text-align: center;
+}
+
+.planner h1 {
+  font-size: 36px;
+  font-weight: normal;
+}
+
+
+.add-control {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.add-button {
+  width: 50px;
+  height: 50px;
+  border: 1px black;
+  background: black;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.add-menu {
+  position: absolute;
+  top: 58px;
+  right: 0;
+  width: 170px;
+  padding: 10px; /*Внутренний отступ*/
+  border: 1px solid #ccc9c0;
+  background: white;
+}
+
+.add-menu[hidden], .dialog-backdrop[hidden], .field[hidden] {
+  display: none;
+}
+
+.add-menu button {
+  display: block;
+  width: 100%;
+  padding: 10px 8px;
+  border: 0;
+  background: white;
+  text-align: left;
+  cursor: pointer;
+}
+
+.add-menu button:hover {
+  background: #f0efe9;
+}
+
+.notes-section {
+  padding-top: 25px;
+}
+
+.notes-section__top {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.notes-section__top h2 {
+  font-size: 24px;
+  font-weight: normal;
+}
+
+.notes-count {
+  color: #77756e;
+  font-size: 14px;
+}
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.note-card {
+  position: relative;
+  min-height: 190px;
+  padding-top: 10px;
+}
+
+.note-card__date {
+  position: absolute;
+  top: 0;
+  left: 18px;
+  padding: 5px 10px;
+  border: 1px solid #ccc9c0;
+  background: #e7f2dc;
+  font-size: 12px;
+}
+
+.note-card__open {
+  display: block;
+  width: 100%;
+  min-height: 180px;
+  padding: 0;
+  border: 1px solid #77756e;
+  background: white;
+  text-align: left;
+  cursor: pointer;
+}
+
+.note-card__title {
+  display: block;
+  padding: 12px;
+  border-bottom: 1px solid #77756e;
+  font-size: 18px;
+  text-align: center;
+}
+
+.note-card__description {
+  display: block;
+  padding: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.note-card__delete {
+  position: absolute;
+  top: 17px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #9c3d31;
+  background: white;
+  color: #9c3d31;
+  font-size: 18px;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.note-card:hover .note-card__delete, .note-card:focus-within .note-card__delete {
+  opacity: 1;
+}
+
+.empty-state {
+  padding: 35px;
+  border: 1px dashed #aaa79e;
+  color: #77756e;
+  text-align: center;
+}
+
+.save-status {
+  margin-top: 25px;
+  color: #77756e;
+  font-size: 13px;
+  text-align: center;
+}
+
+.dialog-backdrop {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.editor {
+  width: 500px;
+  max-width: 100%;
+  padding: 22px;
+  background: white;
+}
+
+.editor__heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.editor__heading h2 {
+  font-size: 26px;
+  font-weight: normal;
+}
+
+.icon-button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #ccc9c0;
+  background: white;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.field {
+  display: block;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.field span {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #aaa79e;
+  box-sizing: border-box;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.editor__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.button {
+  padding: 10px 15px;
+  border: 1px solid #24231f;
+  cursor: pointer;
+}
+
+.button--quiet {
+  background: white;
+}
+
+.button--dark {
+  background: #24231f;
+  color: white;
+}
+
+@media (max-width: 800px) {
+  .notes-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .planner {
+    width: 92%;
+    margin-top: 20px;
+  }
+
+  .planner__header {
+    min-height: 130px;
+    padding-right: 55px;
+    padding-left: 55px;
+  }
+
+  .planner h1 {
+    font-size: 30px;
+  }
+
+  .notes-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .note-card__delete {
+    opacity: 1;
+  }
+}
